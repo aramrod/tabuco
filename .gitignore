@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/comparativa.jpg
+!/fotos/
+!/fotos/*/
+!/fotos/*/*.webp
+!/videos/
+!/videos/*.mp4
