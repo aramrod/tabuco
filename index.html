@@ -298,12 +298,12 @@ const stills=[
  {"id": "EXT_06", "time": 170.633, "title": "Jacuzzi con vistas", "group": "Azotea"},
  {"id": "FIN", "time": 174.0, "title": "El Tabuco", "group": "Cierre"}
 ];
-// Los tres estilos comparten montaje y capítulos; «Raíces en movimiento» tiene los suyos.
+// Los tres estilos comparten montaje y capítulos; «Raíces en movimiento» tiene los suyos y es el que se ve al entrar.
 const films=[
+ {dir:'04_Raices_movimiento',name:'Raíces en movimiento',tone:'#6b4a2e',chapters:moving,poster:'fotos/04_Raices_movimiento/portada.webp'},
  {dir:'01_Raices',name:'Raíces',tone:'#903e26',chapters:stills,caption:'Burdeos, madera y lino natural.'},
  {dir:'02_Cal_y_salvia',name:'Cal y salvia',tone:'#48604c',chapters:stills,caption:'Fresno claro, fibras y verde salvia.'},
- {dir:'03_Basalto',name:'Basalto',tone:'#343532',chapters:stills,caption:'Nogal, piedra oscura y luz indirecta.'},
- {dir:'04_Raices_movimiento',name:'Raíces en movimiento',tone:'#6b4a2e',chapters:moving,poster:'fotos/04_Raices_movimiento/portada.webp'}
+ {dir:'03_Basalto',name:'Basalto',tone:'#343532',chapters:stills,caption:'Nogal, piedra oscura y luz indirecta.'}
 ];
 const styles=films.filter(f=>f.caption), isRoom=c=>c.id!=='FIN'&&!c.id.startsWith('P'), rooms=new Set(stills.filter(isRoom).map(c=>c.id));
 const by=id=>document.getElementById(id), v=by('film'), menu=by('concepts'), list=by('track'), sel=by('rooms');
@@ -355,5 +355,5 @@ sel.onchange=()=>{const i=chapters.findIndex(x=>x.id===sel.value);if(i<0){compar
 v.ontimeupdate=()=>{if(v.readyState>=1)show(locate(v.currentTime))};
 by('light').onclose=()=>{const c=chapters[chapter];if(c&&rooms.has(c.id)&&c.id!==sel.value)compare(c.id)};
 by('close').onclick=()=>by('light').close();
-new ResizeObserver(()=>list.style.setProperty('--ht',v.clientHeight+'px')).observe(v);pick(films.findIndex(f=>f.dir==='04_Raices_movimiento'));show(0);
+new ResizeObserver(()=>list.style.setProperty('--ht',v.clientHeight+'px')).observe(v);pick(0);show(0);
 </script></body></html>
