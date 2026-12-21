@@ -32,7 +32,7 @@ footer{padding:22px 0 40px;border-top:1px solid #c9c4b5;margin-top:32px;color:#6
 <footer>Propuestas de interiorismo para Casa Celina y Casa Blasina. Las imágenes son recreaciones digitales y los planos son orientativos. Los acabados, la iluminación y la vegetación pueden variar en obra.</footer>
 <dialog id="light"><img id="photo"><div class="row"><p id="photoLabel"></p><button id="close">Cerrar ×</button></div></dialog>
 <script>
-const chapters=[
+const stills=[
   {
     "id": "EXT_01",
     "time": 0.0,
@@ -249,18 +249,74 @@ const chapters=[
     "title": "El Tabuco",
     "group": "Cierre"
   }
-], dirs=["01_Raices", "02_Cal_y_salvia", "03_Basalto"], names=["Raíces", "Cal y salvia", "Basalto"], tones=['#903e26','#48604c','#343532'];
+], moving=[
+ {"id": "EXT_01", "time": 0.0, "title": "El Tabuco", "group": "Exteriores"},
+ {"id": "EXT_07", "time": 6.367, "title": "Escalera al terreno", "group": "Exteriores"},
+ {"id": "EXT_08", "time": 10.5, "title": "Fachada de Blasina", "group": "Exteriores"},
+ {"id": "EXT_02", "time": 14.267, "title": "Paseo lateral", "group": "Exteriores"},
+ {"id": "EXT_09", "time": 17.634, "title": "Acceso a la cueva", "group": "Exteriores"},
+ {"id": "EXT_10", "time": 20.634, "title": "Galería de Casa Celina", "group": "Exteriores"},
+ {"id": "EXT_11", "time": 24.367, "title": "Patio para las dos casas", "group": "Exteriores"},
+ {"id": "EXT_03", "time": 27.734, "title": "Patio de entrada", "group": "Exteriores"},
+ {"id": "EXT_12", "time": 32.267, "title": "Pérgola del patio", "group": "Exteriores"},
+ {"id": "P44", "time": 36.0, "title": "Casa Celina", "group": "Casa Celina"},
+ {"id": "44_01", "time": 41.267, "title": "Comedor", "group": "Casa Celina"},
+ {"id": "44_02", "time": 45.734, "title": "Cocina en L", "group": "Casa Celina"},
+ {"id": "44_10", "time": 49.867, "title": "Galería al valle", "group": "Casa Celina"},
+ {"id": "44_03", "time": 52.867, "title": "Distribuidor", "group": "Casa Celina"},
+ {"id": "44_04", "time": 56.634, "title": "Baño común", "group": "Casa Celina"},
+ {"id": "44_05", "time": 59.634, "title": "Dormitorio principal", "group": "Casa Celina"},
+ {"id": "44_06", "time": 64.134, "title": "Baño de la suite", "group": "Casa Celina"},
+ {"id": "44_07", "time": 67.501, "title": "Salón", "group": "Casa Celina"},
+ {"id": "44_11", "time": 71.634, "title": "Ventana a la cocina", "group": "Casa Celina"},
+ {"id": "44_12", "time": 74.634, "title": "Salón desde el patio", "group": "Casa Celina"},
+ {"id": "44_08", "time": 78.001, "title": "Patio de luz", "group": "Casa Celina"},
+ {"id": "44_09", "time": 81.734, "title": "Dormitorio del patio", "group": "Casa Celina"},
+ {"id": "EXT_13", "time": 85.867, "title": "De Celina a Blasina", "group": "Exteriores"},
+ {"id": "P48", "time": 89.634, "title": "Casa Blasina", "group": "Casa Blasina"},
+ {"id": "48_01", "time": 94.867, "title": "Entrada", "group": "Casa Blasina"},
+ {"id": "48_02", "time": 99.0, "title": "Dormitorio de entrada", "group": "Casa Blasina"},
+ {"id": "48_13", "time": 103.133, "title": "Ventana al patio", "group": "Casa Blasina"},
+ {"id": "48_03", "time": 106.133, "title": "Sala de estar", "group": "Casa Blasina"},
+ {"id": "48_04", "time": 110.266, "title": "Baño común", "group": "Casa Blasina"},
+ {"id": "48_05", "time": 113.633, "title": "Rincón de lectura", "group": "Casa Blasina"},
+ {"id": "48_06", "time": 117.366, "title": "Dormitorio lateral", "group": "Casa Blasina"},
+ {"id": "48_07", "time": 121.499, "title": "Baño 7A", "group": "Casa Blasina"},
+ {"id": "48_08", "time": 124.499, "title": "Dormitorio de la claraboya", "group": "Casa Blasina"},
+ {"id": "48_14", "time": 128.632, "title": "Luz cenital", "group": "Casa Blasina"},
+ {"id": "48_09", "time": 131.632, "title": "Baño 7B", "group": "Casa Blasina"},
+ {"id": "EXT_14", "time": 134.632, "title": "Azotea entre tejados", "group": "Azotea"},
+ {"id": "48_10", "time": 137.999, "title": "Escalera a la cocina", "group": "Casa Blasina"},
+ {"id": "48_11", "time": 141.366, "title": "Cocina alta", "group": "Casa Blasina"},
+ {"id": "48_12", "time": 144.366, "title": "Estar con salida a la terraza", "group": "Casa Blasina"},
+ {"id": "48_15", "time": 148.866, "title": "Tres peldaños hasta la azotea", "group": "Casa Blasina"},
+ {"id": "EXT_15", "time": 152.633, "title": "Terraza de Blasina", "group": "Azotea"},
+ {"id": "EXT_04", "time": 156.366, "title": "Comedor bajo la pérgola", "group": "Azotea"},
+ {"id": "EXT_16", "time": 160.499, "title": "Paso a la caseta", "group": "Azotea"},
+ {"id": "EXT_05", "time": 163.499, "title": "Barbacoa y fregadero", "group": "Azotea"},
+ {"id": "EXT_17", "time": 166.866, "title": "Zona de descanso", "group": "Azotea"},
+ {"id": "EXT_06", "time": 170.633, "title": "Jacuzzi con vistas", "group": "Azotea"},
+ {"id": "FIN", "time": 174.0, "title": "El Tabuco", "group": "Cierre"}
+];
+// Los tres estilos comparten montaje y capítulos; «Raíces en movimiento» tiene los suyos.
+const films=[
+ {dir:'01_Raices',name:'Raíces',tone:'#903e26',chapters:stills,caption:'Burdeos, madera y lino natural.'},
+ {dir:'02_Cal_y_salvia',name:'Cal y salvia',tone:'#48604c',chapters:stills,caption:'Fresno claro, fibras y verde salvia.'},
+ {dir:'03_Basalto',name:'Basalto',tone:'#343532',chapters:stills,caption:'Nogal, piedra oscura y luz indirecta.'},
+ {dir:'04_Raices_movimiento',name:'Raíces en movimiento',tone:'#6b4a2e',chapters:moving,poster:'fotos/04_Raices_movimiento/portada.webp'}
+];
+const styles=films.filter(f=>f.caption), isRoom=c=>c.id!=='FIN'&&!c.id.startsWith('P'), rooms=new Set(stills.filter(isRoom).map(c=>c.id));
 const by=id=>document.getElementById(id), v=by('film'), menu=by('concepts'), list=by('track'), sel=by('rooms');
-let current=-1,chapter=-1,generation=0;
+let chapters=null,current=-1,chapter=-1,generation=0;
 const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const locate=t=>{let i=chapters.length-1;while(i>0&&chapters[i].time>t)i--;return i};
 function compare(id){
- const c=chapters.find(x=>x.id===id);sel.value=id;
+ const c=stills.find(x=>x.id===id);sel.value=id;
  by('compare').replaceChildren();
- names.forEach((name,i)=>{
- const f=document.createElement('figure'), src='fotos/'+dirs[i]+'/'+id+'.webp';
- const caption=['Burdeos, madera y lino natural.','Fresno claro, fibras y verde salvia.','Nogal, piedra oscura y luz indirecta.'][i];
- f.innerHTML='<a href="'+src+'"><img decoding="async" alt="'+name+' · '+c.title+'" src="'+src+'"></a><h3>'+name+'</h3><p>'+caption+'</p>';
- f.querySelector('a').onclick=e=>{e.preventDefault();by('photo').src=src;by('photo').alt=c.title;by('photoLabel').textContent=name+' · '+c.group+' · '+c.title;by('light').showModal()};
+ styles.forEach(s=>{
+ const f=document.createElement('figure'), src='fotos/'+s.dir+'/'+id+'.webp';
+ f.innerHTML='<a href="'+src+'"><img decoding="async" alt="'+s.name+' · '+c.title+'" src="'+src+'"></a><h3>'+s.name+'</h3><p>'+s.caption+'</p>';
+ f.querySelector('a').onclick=e=>{e.preventDefault();by('photo').src=src;by('photo').alt=c.title;by('photoLabel').textContent=s.name+' · '+c.group+' · '+c.title;by('light').showModal()};
  by('compare').append(f)
  })
 }
@@ -269,30 +325,35 @@ function show(i){
  list.querySelector('.sel')?.classList.remove('sel');const b=by('ch'+i);b.classList.add('sel');
  const y=b.getBoundingClientRect().top-list.getBoundingClientRect().top;
  if(y<34||y>list.clientHeight-46)list.scrollTop+=y-list.clientHeight/2;
- if(c.id!=='FIN'&&!c.id.startsWith('P')&&!by('light').open)compare(c.id);
+ if(rooms.has(c.id)&&!by('light').open)compare(c.id);
+}
+function track(){
+ list.replaceChildren();chapter=-1;
+ chapters.forEach((c,i)=>{
+ if(c.group!==chapters[i-1]?.group){const h=document.createElement('small');h.textContent=c.group;list.append(h)}
+ const b=document.createElement('button');b.id='ch'+i;b.innerHTML='<time>'+clock(c.time)+'</time><span>'+c.title+'</span>';b.onclick=()=>{v.currentTime=c.time+Math.min(1.7,(chapters[i+1]?.time-c.time||5)*.33);show(i)};list.append(b)
+ })
 }
 function pick(i){
  if(i===current)return;
- const t=v.currentTime||0, play=!v.paused,vol=v.volume,rate=v.playbackRate,token=++generation;
+ const f=films[i], t=v.currentTime||0, play=!v.paused,vol=v.volume,rate=v.playbackRate,token=++generation;
+ let to=t;
+ if(f.chapters!==chapters){
+ // Al cambiar de montaje se salta a la misma estancia, si el otro montaje la tiene
+ const c=chapters?.[chapter], k=c?f.chapters.findIndex(x=>x.id===c.id):-1;
+ if(k>=0)to=Math.min(f.chapters[k].time+Math.max(0,t-c.time),(f.chapters[k+1]?.time??Infinity)-.2);
+ chapters=f.chapters;track();show(locate(to));
+ }
  current=i;
  [...menu.children].forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',j===i)});
- v.poster='fotos/'+dirs[i]+'/EXT_01.webp';v.src='videos/'+dirs[i]+'.mp4';by('open').href=v.src;
- v.onloadedmetadata=()=>{if(token!==generation)return;if(t>0)v.currentTime=t;v.volume=vol;v.playbackRate=rate;if(play)v.play().catch(()=>{})};
+ v.poster=f.poster||'fotos/'+f.dir+'/EXT_01.webp';v.src='videos/'+f.dir+'.mp4';by('open').href=v.src;
+ v.onloadedmetadata=()=>{if(token!==generation)return;if(to>0)v.currentTime=to;v.volume=vol;v.playbackRate=rate;if(play)v.play().catch(()=>{})};
 }
-names.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.style.setProperty('--tone',tones[i]);b.onclick=()=>pick(i);menu.append(b)});
-chapters.forEach((c,i)=>{
- if(c.group!==chapters[i-1]?.group){const h=document.createElement('small');h.textContent=c.group;list.append(h)}
- const b=document.createElement('button');b.id='ch'+i;b.innerHTML='<time>'+clock(c.time)+'</time><span>'+c.title+'</span>';b.onclick=()=>{v.currentTime=c.time+Math.min(1.7,(chapters[i+1]?.time-c.time||5)*.33);show(i)};list.append(b);
- if(!c.id.startsWith('P')&&c.id!=='FIN')sel.add(new Option(c.group+' · '+c.title,c.id))
-});
-sel.onchange=()=>{const c=chapters.find(x=>x.id===sel.value);v.pause();v.currentTime=c.time+1.6;show(chapters.indexOf(c))};
-v.ontimeupdate=()=>{
- if(v.readyState<1)return;
- let i=chapters.length-1;
- while(i>0&&chapters[i].time>v.currentTime)i--;
- show(i)
-};
-by('light').onclose=()=>{const c=chapters[chapter];if(c&&c.id!=='FIN'&&!c.id.startsWith('P')&&c.id!==sel.value)compare(c.id)};
+films.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.name;b.style.setProperty('--tone',f.tone);b.onclick=()=>pick(i);menu.append(b)});
+stills.filter(isRoom).forEach(c=>sel.add(new Option(c.group+' · '+c.title,c.id)));
+sel.onchange=()=>{const i=chapters.findIndex(x=>x.id===sel.value);if(i<0){compare(sel.value);return}v.pause();v.currentTime=chapters[i].time+1.6;show(i)};
+v.ontimeupdate=()=>{if(v.readyState>=1)show(locate(v.currentTime))};
+by('light').onclose=()=>{const c=chapters[chapter];if(c&&rooms.has(c.id)&&c.id!==sel.value)compare(c.id)};
 by('close').onclick=()=>by('light').close();
 new ResizeObserver(()=>list.style.setProperty('--ht',v.clientHeight+'px')).observe(v);pick(0);show(0);
 </script></body></html>
