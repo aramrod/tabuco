@@ -355,5 +355,5 @@ sel.onchange=()=>{const i=chapters.findIndex(x=>x.id===sel.value);if(i<0){compar
 v.ontimeupdate=()=>{if(v.readyState>=1)show(locate(v.currentTime))};
 by('light').onclose=()=>{const c=chapters[chapter];if(c&&rooms.has(c.id)&&c.id!==sel.value)compare(c.id)};
 by('close').onclick=()=>by('light').close();
-new ResizeObserver(()=>list.style.setProperty('--ht',v.clientHeight+'px')).observe(v);pick(0);show(0);
+new ResizeObserver(()=>list.style.setProperty('--ht',v.clientHeight+'px')).observe(v);pick(films.findIndex(f=>f.dir==='04_Raices_movimiento'));show(0);
 </script></body></html>
