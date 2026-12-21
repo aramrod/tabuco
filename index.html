@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Tabuco · Tres formas de habitar la montaña</title>
+<meta name="description" content="Recorre Casa Celina y Casa Blasina en Valleseco. Compara tres propuestas de interiorismo en vídeo y descubre cada estancia.">
+<meta property="og:title" content="El Tabuco · Tres formas de habitar la montaña">
+<meta property="og:description" content="Casa Celina y Casa Blasina, en Gran Canaria. Tres recorridos para comparar interiores, patios y azotea.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aramrod.github.io/tabuco/comparativa.jpg">
+<meta name="theme-color" content="#f7f4ed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2334392f' rx='8'/%3E%3Cpath d='M6 45L26 23L37 35L45 28L59 45' fill='none' stroke='%23f7f4ed' stroke-width='4'/%3E%3Ccircle cx='40' cy='18' r='4' fill='%23f1bc94'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(94%,1560px);background:#f7f4ed;color:#262720;font:16px/1.5 'Gill Sans MT','Segoe UI',sans-serif}header,.row,.title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:22px 0 15px;border-bottom:1px solid #c9c4b5;padding-bottom:15px}h1,h2,h3{font:normal clamp(28px,3.8vw,56px)/1 Baskerville,Georgia,serif;margin:0}small,.tag{font:13px 'Gill Sans MT',sans-serif;color:#625b4b;letter-spacing:2px;text-transform:uppercase}
+nav{display:flex;gap:6px;flex-wrap:wrap}button,select{background:transparent;color:inherit;cursor:pointer;font:inherit;border:1px solid #c9c4b5;padding:9px 16px;border-radius:4px}button:hover,select:hover{border-color:#554832}button:focus-visible,select:focus-visible{outline:3px solid #cd8f50}
+button.active{background:var(--tone);color:white;border-color:var(--tone)}#concepts button::before{display:inline-block;content:'';width:10px;height:10px;background:var(--tone);border-radius:50%;margin-right:10px}#concepts .active::before{background:white}
+#deck{display:grid;grid-template-columns:1fr minmax(252px,20%);gap:22px;margin-top:20px;align-items:start}
+video{width:100%;display:block;aspect-ratio:16/9;background:#171711;max-height:72vh}#track{height:var(--ht,60vh);overflow-y:auto;scrollbar-width:thin;padding-right:6px}
+#track button{display:flex;gap:14px;width:100%;text-align:left;padding:9px 7px;border:0;border-bottom:1px solid #ddd6c9;border-radius:0;align-items:center;line-height:1.2}
+#track button:hover{background:#e8e4d7}#track button.sel{background:#34392f;color:#fff}#track small{position:sticky;top:0;display:block;padding:12px 6px;background:#f7f4ed;color:#886246;font-size:12px}
+time{font-variant-numeric:tabular-nums;font-size:13px;opacity:.77}.row{margin-top:16px}.row p{margin:0;color:#575441}.title{margin:50px 0 22px}h2{font-size:38px}h3{font-size:30px}
+#compare{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}figure{margin:0}figure img{width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in;display:block;margin-bottom:16px}figure p{margin:6px 0 0;color:#565042}
+footer{padding:22px 0 40px;border-top:1px solid #c9c4b5;margin-top:32px;color:#686357}dialog{border:none;background:#181b16;color:white;max-width:96vw;padding:12px}dialog img{width:100%;max-height:80vh;display:block;object-fit:contain}dialog::backdrop{background:#131710de}a{color:inherit;text-underline-offset:4px}#photoLabel{margin:0 12px}
+@media(max-width:850px){#deck,#compare{grid-template-columns:1fr}#track{height:204px}#concepts button{padding:8px;font-size:15px}.title{margin-top:26px}figure{margin-bottom:16px}h1{font-size:43px}select{max-width:100%}small{font-size:11px}}
+#quick{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:500px){#concepts{width:100%}#concepts button{flex:auto;font-size:14px;padding:10px 6px}#concepts button::before{margin-right:6px}#quick{font-size:15px}#where{width:100%}h2{font-size:32px}}
+</style></head>
+<body><noscript>Activa JavaScript para usar el comparador. <a href="comparativa.jpg">Ver la lámina comparativa</a>.</noscript><header><div><small>Valleseco · Gran Canaria</small><h1>El Tabuco</h1></div><nav id="concepts" aria-label="Cambiar estilo"></nav></header>
+<div id="deck"><section><video id="film" controls playsinline preload="metadata"></video>
+<div class="row"><p id="where"></p><nav id="quick"><a href="comparativa.jpg" target="_blank" rel="noopener">Ver la lámina</a><a id="open" target="_blank" rel="noopener">Abrir el MP4</a></nav></div></section><aside id="track" aria-label="Capítulos"></aside></div>
+<div class="title"><h2>Comparar estancias</h2><select id="rooms" aria-label="Elegir una estancia"></select></div>
+<section id="compare"></section>
+<footer>Propuestas de interiorismo para Casa Celina y Casa Blasina. Las imágenes son recreaciones digitales y los planos son orientativos. Los acabados, la iluminación y la vegetación pueden variar en obra.</footer>
+<dialog id="light"><img id="photo"><div class="row"><p id="photoLabel"></p><button id="close">Cerrar ×</button></div></dialog>
+<script>
+const chapters=[
+  {
+    "id": "EXT_01",
+    "time": 0.0,
+    "title": "El Tabuco",
+    "group": "Exteriores"
+  },
+  {
+    "id": "EXT_08",
+    "time": 7.5,
+    "title": "Fachada de Blasina",
+    "group": "Exteriores"
+  },
+  {
+    "id": "EXT_02",
+    "time": 12.0,
+    "title": "Paseo lateral",
+    "group": "Exteriores"
+  },
+  {
+    "id": "EXT_09",
+    "time": 15.0,
+    "title": "Acceso a la cueva",
+    "group": "Exteriores"
+  },
+  {
+    "id": "EXT_07",
+    "time": 18.0,
+    "title": "Escalera al terreno",
+    "group": "Exteriores"
+  },
+  {
+    "id": "EXT_03",
+    "time": 21.0,
+    "title": "Patio de entrada",
+    "group": "Exteriores"
+  },
+  {
+    "id": "P44",
+    "time": 27.0,
+    "title": "Casa Celina",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_01",
+    "time": 36.0,
+    "title": "Comedor",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_02",
+    "time": 42.0,
+    "title": "Cocina en L",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_10",
+    "time": 48.0,
+    "title": "Galería al valle",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_03",
+    "time": 51.0,
+    "title": "Distribuidor",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_04",
+    "time": 54.0,
+    "title": "Baño común",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_05",
+    "time": 58.5,
+    "title": "Dormitorio principal",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_06",
+    "time": 64.5,
+    "title": "Baño de la suite",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_07",
+    "time": 69.0,
+    "title": "Salón",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_08",
+    "time": 75.0,
+    "title": "Patio de luz",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "44_09",
+    "time": 78.0,
+    "title": "Dormitorio del patio",
+    "group": "Casa Celina"
+  },
+  {
+    "id": "EXT_12",
+    "time": 84.0,
+    "title": "Pérgola del patio",
+    "group": "Exteriores"
+  },
+  {
+    "id": "P48",
+    "time": 88.5,
+    "title": "Casa Blasina",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_01",
+    "time": 97.5,
+    "title": "Entrada",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_02",
+    "time": 100.5,
+    "title": "Dormitorio de entrada",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_03",
+    "time": 105.0,
+    "title": "Sala de estar",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_04",
+    "time": 109.5,
+    "title": "Baño común",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_05",
+    "time": 112.5,
+    "title": "Rincón de lectura",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_06",
+    "time": 117.0,
+    "title": "Dormitorio lateral",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_07",
+    "time": 123.0,
+    "title": "Baño 7A",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_08",
+    "time": 126.0,
+    "title": "Dormitorio de la claraboya",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_09",
+    "time": 132.0,
+    "title": "Baño 7B",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "48_10",
+    "time": 135.0,
+    "title": "Escalera a la cocina",
+    "group": "Casa Blasina"
+  },
+  {
+    "id": "PAT",
+    "time": 138.0,
+    "title": "Cocina y azotea",
+    "group": "Planta alta"
+  },
+  {
+    "id": "48_11",
+    "time": 144.0,
+    "title": "Cocina alta",
+    "group": "Planta alta"
+  },
+  {
+    "id": "48_12",
+    "time": 150.0,
+    "title": "Estar con salida a la terraza",
+    "group": "Planta alta"
+  },
+  {
+    "id": "EXT_04",
+    "time": 156.0,
+    "title": "Comedor bajo la pérgola",
+    "group": "Planta alta"
+  },
+  {
+    "id": "EXT_05",
+    "time": 163.5,
+    "title": "Barbacoa y fregadero",
+    "group": "Planta alta"
+  },
+  {
+    "id": "EXT_06",
+    "time": 168.0,
+    "title": "Jacuzzi con vistas",
+    "group": "Planta alta"
+  },
+  {
+    "id": "FIN",
+    "time": 174.0,
+    "title": "El Tabuco",
+    "group": "Cierre"
+  }
+], dirs=["01_Raices", "02_Cal_y_salvia", "03_Basalto"], names=["Raíces", "Cal y salvia", "Basalto"], tones=['#903e26','#48604c','#343532'];
+const by=id=>document.getElementById(id), v=by('film'), menu=by('concepts'), list=by('track'), sel=by('rooms');
+let current=-1,chapter=-1,generation=0;
+const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+function compare(id){
+ const c=chapters.find(x=>x.id===id);sel.value=id;
+ by('compare').replaceChildren();
+ names.forEach((name,i)=>{
+ const f=document.createElement('figure'), src='fotos/'+dirs[i]+'/'+id+'.webp';
+ const caption=['Burdeos, madera y lino natural.','Fresno claro, fibras y verde salvia.','Nogal, piedra oscura y luz indirecta.'][i];
+ f.innerHTML='<a href="'+src+'"><img decoding="async" alt="'+name+' · '+c.title+'" src="'+src+'"></a><h3>'+name+'</h3><p>'+caption+'</p>';
+ f.querySelector('a').onclick=e=>{e.preventDefault();by('photo').src=src;by('photo').alt=c.title;by('photoLabel').textContent=name+' · '+c.group+' · '+c.title;by('light').showModal()};
+ by('compare').append(f)
+ })
+}
+function show(i){
+ if(i<0||i===chapter)return;chapter=i;const c=chapters[i];by('where').textContent=c.group+'   /   '+c.title;
+ list.querySelector('.sel')?.classList.remove('sel');const b=by('ch'+i);b.classList.add('sel');
+ const y=b.getBoundingClientRect().top-list.getBoundingClientRect().top;
+ if(y<34||y>list.clientHeight-46)list.scrollTop+=y-list.clientHeight/2;
+ if(c.id!=='FIN'&&!c.id.startsWith('P')&&!by('light').open)compare(c.id);
+}
+function pick(i){
+ if(i===current)return;
+ const t=v.currentTime||0, play=!v.paused,vol=v.volume,rate=v.playbackRate,token=++generation;
+ current=i;
+ [...menu.children].forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',j===i)});
+ v.poster='fotos/'+dirs[i]+'/EXT_01.webp';v.src='videos/'+dirs[i]+'.mp4';by('open').href=v.src;
+ v.onloadedmetadata=()=>{if(token!==generation)return;if(t>0)v.currentTime=t;v.volume=vol;v.playbackRate=rate;if(play)v.play().catch(()=>{})};
+}
+names.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.style.setProperty('--tone',tones[i]);b.onclick=()=>pick(i);menu.append(b)});
+chapters.forEach((c,i)=>{
+ if(c.group!==chapters[i-1]?.group){const h=document.createElement('small');h.textContent=c.group;list.append(h)}
+ const b=document.createElement('button');b.id='ch'+i;b.innerHTML='<time>'+clock(c.time)+'</time><span>'+c.title+'</span>';b.onclick=()=>{v.currentTime=c.time+Math.min(1.7,(chapters[i+1]?.time-c.time||5)*.33);show(i)};list.append(b);
+ if(!c.id.startsWith('P')&&c.id!=='FIN')sel.add(new Option(c.group+' · '+c.title,c.id))
+});
+sel.onchange=()=>{const c=chapters.find(x=>x.id===sel.value);v.pause();v.currentTime=c.time+1.6;show(chapters.indexOf(c))};
+v.ontimeupdate=()=>{
+ if(v.readyState<1)return;
+ let i=chapters.length-1;
+ while(i>0&&chapters[i].time>v.currentTime)i--;
+ show(i)
+};
+by('light').onclose=()=>{const c=chapters[chapter];if(c&&c.id!=='FIN'&&!c.id.startsWith('P')&&c.id!==sel.value)compare(c.id)};
+by('close').onclick=()=>by('light').close();
+new ResizeObserver(()=>list.style.setProperty('--ht',v.clientHeight+'px')).observe(v);pick(0);show(0);
+</script></body></html>
